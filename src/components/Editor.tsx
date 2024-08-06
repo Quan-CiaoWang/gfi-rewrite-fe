@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef } from "react";
 import { EditorContext } from "../contexts/EditorContext";
 
 const Editor: React.FC = () => {
-  const { initEditor, editorInstanceRef } = useContext(EditorContext)!;
+  const { initEditor } = useContext(EditorContext)!;
   const editorRef = useRef<boolean>(false);
 
   useEffect(() => {
