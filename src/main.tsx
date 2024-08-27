@@ -3,12 +3,15 @@ import App from "./App.tsx";
 import "./index.css";
 import { Toaster } from "./components/ui/toaster.tsx";
 import { TooltipProvider } from "./components/ui/tooltip.tsx";
+import { BrowserRouter } from "react-router-dom";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <>
-    <TooltipProvider>
-      <Toaster />
-      <App />
-    </TooltipProvider>
+    <BrowserRouter>
+      <TooltipProvider>
+        <Toaster />
+        <App />
+      </TooltipProvider>
+    </BrowserRouter>
   </>
 );
