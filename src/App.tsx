@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useCreateBlockNote } from "@blocknote/react";
 import { generateRandomId } from "./lib/utils";
 import { toast } from "./components/ui/use-toast";
-import "./styles.css";
 import Header from "./components/Header";
 import Editor from "./components/Editor";
 import LoadingDialog from "./components/LoadingDialog";

@@ -1,6 +1,9 @@
 import React from "react";
 import { BlockNoteEditor } from "@blocknote/core";
 import { BlockNoteView } from "@blocknote/mantine";
+import "../styles.css";
+import "@blocknote/mantine/style.css";
+import "@blocknote/core/fonts/inter.css";
 
 interface EditorProps {
   editor: BlockNoteEditor;
