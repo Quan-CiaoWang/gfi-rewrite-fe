@@ -8,8 +8,6 @@ export const initializeWebSocket = (
   const ws: WebSocket = new WebSocket(`${VITE_WSS_URL}/${id}`);
 
   ws.onopen = async () => {
-    console.log("WebSocket connected");
-
     const searchParams = new URLSearchParams(window.location.search);
     const type = searchParams.get("type");
     const url = searchParams.get("url");
