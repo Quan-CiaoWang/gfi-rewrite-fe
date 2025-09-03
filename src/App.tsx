@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useCreateBlockNote } from "@blocknote/react";
 import { generateRandomId } from "./lib/utils";
 import { toast } from "./components/ui/use-toast";
@@ -10,6 +11,7 @@ import { getRewrittenContent } from "./services/api";
 import { ToastAction } from "./components/ui/toast";
 
 function App() {
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const editor = useCreateBlockNote({
     initialContent: [
@@ -70,7 +72,8 @@ function App() {
 
   useEffect(() => {
     const id = generateRandomId(10);
-    const ws = initializeWebSocket(id, editor, setIsLoading);
+    // Pass the navigate function to the WebSocket initializer
+    const ws = initializeWebSocket(id, editor, setIsLoading, navigate);
 
     return () => {
       ws.close();

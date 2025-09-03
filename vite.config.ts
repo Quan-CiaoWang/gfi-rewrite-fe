@@ -9,4 +9,13 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  server: {
+    fs: {
+      // Disable the strict file system check.
+      // This is the most direct solution to the "outside of serving allow list"
+      // error when it's caused by complex URLs being misinterpreted.
+      // This is safe for local development.
+      strict: false,
+    },
+  },
 });
