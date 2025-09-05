@@ -13,6 +13,7 @@ import { ToastAction } from "./components/ui/toast";
 function App() {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [_, setContent] = useState<string>("");
   const editor = useCreateBlockNote({
     initialContent: [
       {
@@ -73,10 +74,17 @@ function App() {
   useEffect(() => {
     const id = generateRandomId(10);
     // Pass the navigate function to the WebSocket initializer
-    const ws = initializeWebSocket(id, editor, setIsLoading, navigate);
+    const connection = initializeWebSocket(
+      id,
+      editor,
+      setIsLoading,
+      navigate,
+      setContent
+    );
 
     return () => {
-      ws.close();
+      clearInterval(connection.pingInterval);
+      connection.ws.close();
     };
   }, []);
 

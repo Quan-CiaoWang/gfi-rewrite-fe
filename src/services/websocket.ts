@@ -8,11 +8,12 @@ export const initializeWebSocket = (
   id: string,
   editor: any,
   setIsLoading: (loading: boolean) => void,
-  navigate: NavigateFunction
+  navigate: NavigateFunction,
+  setContent: (content: string) => void
 ) => {
   const ws: WebSocket = new WebSocket(`${VITE_WSS_URL}/${id}`);
 
-  let pingInterval: NodeJS.Timeout;
+  let pingInterval: NodeJS.Timeout | undefined;
 
   ws.onopen = async () => {
     console.log(`[WebSocket] Connection established (Handshake successful) for ID: ${id}`);
@@ -83,21 +84,26 @@ export const initializeWebSocket = (
       return;
     }
 
-    const blocks = await editor.tryParseMarkdownToBlocks(data.blog);
-    editor.replaceBlocks(editor.document, blocks);
-
+    if (data.blog) {
+      const blocks = await editor.tryParseMarkdownToBlocks(data.blog);
+      console.log("[WebSocket] Parsed blocks:", blocks);
+      editor.replaceBlocks(editor.document, blocks);
+      setContent(data.blog);
+    }
     setIsLoading(false);
   };
 
   ws.onclose = () => {
     console.log("[WebSocket] Connection disconnected");
     // Clear the ping interval when the connection is closed
-    clearInterval(pingInterval);
+    if (pingInterval) {
+      clearInterval(pingInterval);
+    }
   };
 
   ws.onerror = (error: Event) => {
     console.error("[WebSocket] Error:", error);
   };
 
-  return ws;
+  return { ws, pingInterval };
 };
